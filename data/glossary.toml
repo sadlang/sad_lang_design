@@ -510,6 +510,13 @@ en = "toolchain"
 banned = ["حزمة الأدوات", "طقم الأدوات"]
 status = "approved"
 
+[term.pinned]
+ar = "مثبت"
+en = "pinned"
+banned = []
+note = "بإصدار محدد لا يتغير إلا بقرار، كـ«LLVM المثبت». وهو غير «التثبيت» (installation)"
+status = "proposed"
+
 [term.build]
 ar = "بناء"
 en = "build"
@@ -527,6 +534,7 @@ status = "approved"
 ar = "الرابط"
 en = "linker"
 banned = ["المربط", "الموصل"]
+note = "و«رابط» نكرة، كـ«رابط التنزيل»، عنوان ملف أو صفحة (URL)، ويفهم بسياقه"
 status = "approved"
 
 [term.object_file]
@@ -598,6 +606,69 @@ banned = []
 note = "ما يُوزَّع لنظام ومعمارية. و«المنصات الست» للأنظمة والمعماريات نفسها"
 status = "approved"
 
+[term.build_recipe]
+ar = "وصفة البناء"
+en = "build recipe"
+banned = []
+note = "ملف يحدد كل ما يدخل الحزمة، كـllvm_build.toml (ق‑٧)"
+status = "proposed"
+
+[term.digest]
+ar = "بصمة"
+en = "digest"
+banned = []
+note = "SHA-256 لملف أو حزمة. و«بصمة الوصفة» بصمة ملفات الوصفة بلا [package]"
+status = "proposed"
+
+[term.build_stamp]
+ar = "ختم الحزمة"
+en = "build stamp"
+banned = []
+note = "ملف في الحزمة يسجل ما بنيت به"
+status = "proposed"
+
+[term.compilation_cache]
+ar = "ذاكرة الترجمة"
+en = "compilation cache"
+banned = []
+note = "ما ترجمه ccache، يحفظ بين التشغيلات"
+status = "proposed"
+
+[term.compiler_launcher]
+ar = "مشغل الترجمة"
+en = "compiler launcher"
+banned = []
+note = "ما يوضع قبل أمر الترجمة، كـccache في CMAKE_<LANG>_COMPILER_LAUNCHER"
+status = "proposed"
+
+[term.release]
+ar = "إصدار"
+en = "release"
+banned = []
+note = "إصدار في GitHub تنشر فيه الحزم، كـllvm-23.1.3. ويسمى رقم الإصدار (version) إصدارا أيضا حيث لا لبس، كـ«إصدار LLVM»"
+status = "proposed"
+
+[term.provenance_attestation]
+ar = "شهادة المنشأ"
+en = "provenance attestation"
+banned = []
+note = "شهادة من GitHub بالتشغيل الذي بنى الحزمة"
+status = "proposed"
+
+[term.draft_release]
+ar = "مسودة"
+en = "draft release"
+banned = []
+note = "إصدار في GitHub لم ينشر بعد، يعدل ويحذف"
+status = "proposed"
+
+[term.immutable_release]
+ar = "إصدار ثابت"
+en = "immutable release"
+banned = []
+note = "إصدار في GitHub لا تعدل ملفاته بعد نشره، ولا ينقل إلى إيداع آخر، ولا يستعمل اسمه ثانية إن حذف. وهو غير «ثابت» (constant)"
+status = "proposed"
+
 [term.crate]
 ar = "صندوق"
 en = "crate"
@@ -638,6 +709,48 @@ ar = "بوابة الدمج"
 en = "merge gate"
 banned = []
 status = "approved"
+
+[term.merge_queue]
+ar = "طابور الدمج"
+en = "merge queue"
+banned = []
+note = "طابور في GitHub يدمج الطلبات واحدا بعد واحد"
+status = "proposed"
+
+[term.branch_protection]
+ar = "حماية الفرع"
+en = "branch protection"
+banned = []
+note = "ما يشترطه GitHub قبل الدمج في فرع، كالفحوص الإلزامية والمراجعة"
+status = "proposed"
+
+[term.code_owners]
+ar = "أصحاب الشفرة"
+en = "code owners"
+banned = []
+note = "من يلزم أن يراجع تغييرا في مسار، في ملف CODEOWNERS"
+status = "proposed"
+
+[term.required_check]
+ar = "فحص إلزامي"
+en = "required status check"
+banned = []
+note = "فحص يشترطه الفرع المحمي للدمج، كـ«llvm (verdict)». و«فحص» وحده lint"
+status = "proposed"
+
+[term.verdict]
+ar = "حكم"
+en = "verdict"
+banned = []
+note = "عمل «llvm (verdict)» في llvm.yml، وهو الفحص الإلزامي"
+status = "proposed"
+
+[term.measurement_run]
+ar = "قياس"
+en = "measurement run"
+banned = []
+note = "تشغيل باليد لبعض المنصات، اسم عمله «llvm (measure)»، وليس حكما. وبمعناه العام (المقيس، والمدد المقيسة) يفهم بسياقه"
+status = "proposed"
 
 [term.sanitizer]
 ar = "كاشف"
@@ -733,6 +846,55 @@ ar = "فرع"
 en = "branch"
 banned = []
 status = "approved"
+
+[term.push]
+ar = "دفع"
+en = "push"
+banned = []
+note = "إرسال إيداعات إلى فرع في المستودع البعيد"
+status = "proposed"
+
+[term.head]
+ar = "رأس"
+en = "head"
+banned = []
+note = "آخر إيداع في فرع أو طلب دمج"
+status = "proposed"
+
+[term.workflow]
+ar = "سير العمل"
+en = "workflow"
+banned = []
+note = "ملف GitHub Actions في .github/workflows/"
+status = "proposed"
+
+[term.job]
+ar = "عمل"
+en = "job"
+banned = []
+note = "وحدة في سير العمل تشغل على جهاز، كـ«llvm (changes)». و«العمل» في «سير العمل» ليس هو"
+status = "proposed"
+
+[term.runner]
+ar = "جهاز"
+en = "runner"
+banned = []
+note = "جهاز في GitHub Actions يشغل عملا، كـmacos-26-intel. وبمعناه العام جهاز المساهم، ويفهم بسياقه"
+status = "proposed"
+
+[term.runner_image]
+ar = "صورة الجهاز"
+en = "runner image"
+banned = []
+note = "ما ثبت على جهاز GitHub Actions من نظام وأدوات، كـmacos-26-intel"
+status = "proposed"
+
+[term.label]
+ar = "وسم"
+en = "label"
+banned = []
+note = "على طلب الدمج، كـllvm-build. وهو غير وسم git (tag)"
+status = "proposed"
 
 [term.contributor]
 ar = "مساهم"
