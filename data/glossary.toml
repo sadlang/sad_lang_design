@@ -662,6 +662,20 @@ banned = []
 note = "شهادة من GitHub بالتشغيل الذي بنى الحزمة"
 status = "proposed"
 
+[term.mirror]
+ar = "مرآة"
+en = "mirror"
+banned = []
+note = "نسخة ثانية من الحزم المنشورة في مكان غير GitHub، ينزل منها السكربت إن تعذر GitHub"
+status = "proposed"
+
+[term.code_signing]
+ar = "توقيع الشفرة"
+en = "code signing"
+banned = []
+note = "توقيع الملف التنفيذي بشهادة مطور من مايكروسوفت أو آبل تعرفها حماية النظام. وليس شهادة المنشأ"
+status = "proposed"
+
 [term.draft_release]
 ar = "مسودة"
 en = "draft release"
