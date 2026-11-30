@@ -613,6 +613,13 @@ banned = []
 note = "ملف يحدد كل ما يدخل الحزمة، كـllvm_build.toml (ق‑٧)"
 status = "proposed"
 
+[term.recipe_revision]
+ar = "مراجعة الوصفة"
+en = "recipe revision"
+banned = []
+note = "رقم يزاد في أول تغيير يمس الحزمة بعد نشر المراجعة الحالية لإصدار LLVM نفسه، ويعود ١ مع إصدار جديد، كـ1 في llvm-23.1.3-1. وليست مراجعة الشفرة"
+status = "proposed"
+
 [term.digest]
 ar = "بصمة"
 en = "digest"
@@ -645,7 +652,7 @@ status = "proposed"
 ar = "إصدار"
 en = "release"
 banned = []
-note = "إصدار في GitHub تنشر فيه الحزم، كـllvm-23.1.3. ويسمى رقم الإصدار (version) إصدارا أيضا حيث لا لبس، كـ«إصدار LLVM»"
+note = "إصدار في GitHub تنشر فيه الحزم، كـllvm-23.1.3-1. ويسمى رقم الإصدار (version) إصدارا أيضا حيث لا لبس، كـ«إصدار LLVM»"
 status = "proposed"
 
 [term.provenance_attestation]
