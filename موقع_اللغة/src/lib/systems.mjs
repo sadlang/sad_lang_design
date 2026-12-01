@@ -51,7 +51,8 @@ export const SECTIONS = [
 		reader: 'للمساهم',
 		statusful: 'reference',
 		groups: [
-			{ dir: 'guide', label: 'الدليل' },
+			// ولكلّ نظامٍ في الدليل تبويبٌ يُقرأ بالترتيب، أوّلُها LLVM (حوكمة/قرارات_الموقع.md، القرار ٢٥).
+			{ dir: 'guide', label: 'الدليل', groups: [{ dir: 'llvm', label: 'LLVM في المترجم' }] },
 			{
 				dir: 'reference',
 				label: 'المرجع',

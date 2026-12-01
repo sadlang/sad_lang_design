@@ -220,6 +220,11 @@
 .expressive-code pre:is([data-language='ص'], [data-language='خرج']) .ec-line {
 	direction: rtl;
 }
+/* وغيرُهما صريحًا: فالصفحةُ من اليمين، فلولا هذا لبدأ تمريرُ السطر الطويل من يمينه وقُصّ أوّلُه */
+.expressive-code pre:not([data-language='ص'], [data-language='خرج']) {
+	direction: ltr;
+	text-align: left;
+}
 
 /* شارةُ الصفحة الحاليّة في القائمة على خلفيّة اللون */
 .sidebar-content [aria-current='page'] .sl-badge.sad-badge {
