@@ -1,0 +1,85 @@
+---
+// أعمالُ سير العمل llvm.yml وترتيبُها، من اليمين إلى اليسار، في دليل المترجم (compiler/guide/llvm/).
+// مكتوبٌ باليد بلا مكتبة، وألوانُه من متغيّرات السمة فيصلح للوضعين الفاتح والداكن.
+// والسهامُ كما في needs: كلُّ بناءٍ ينتظر preflight وsource معًا، والحكمُ والنشرُ ينتظران البناءَ الستّ كلَّه.
+const W = 760, H = 400;
+const hosts = ['linux-x64', 'linux-arm64', 'windows-x64', 'windows-arm64', 'macos-x64', 'macos-arm64'];
+// الأعمدةُ من اليمين: changes، ثمّ preflight وsource، ثمّ البناءُ الستّ، ثمّ الحكمُ والنشر.
+const col = { changes: 625, check: 455, build: 265, verdict: 30 };
+const bw = { changes: 125, check: 150, build: 160, verdict: 175 };
+const top = 66, step = 46, bh = 34;
+const hostY = (i: number) => top + i * step;
+const mid = (i: number) => hostY(i) + bh / 2;
+// خطّا التجميع: قبل عمود البناء وبعده.
+const inBar = col.build + bw.build + 22;
+const outBar = col.build - 22;
+const firstMid = mid(0), lastMid = mid(hosts.length - 1);
+const center = (firstMid + lastMid) / 2;
+const verdictY = center - 60, publishY = H - 72;
+---
+<figure class="diagram">
+	<svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="llvm-jobs-title">
+		<title id="llvm-jobs-title">أعمالُ llvm.yml: changes يقرّر، ثمّ preflight وsource معًا، ثمّ البناءُ على المنصّات الستّ معًا، وكلُّ بناءٍ ينتظر preflight وsource. ثمّ الحكمُ بعد البناء كلّه. والنشرُ بعد البناء كلّه في تشغيلٍ يدويٍّ من main وحده. وإن لم تتغيّر الوصفةُ تُتخطّى الأعمالُ بينهما ويحكم الحكمُ بعد changes مباشرةً</title>
+		<defs>
+			<marker id="llvm-jobs-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+				<path d="M0,0 L10,5 L0,10 z" class="head" />
+			</marker>
+		</defs>
+
+		<rect x={col.changes} y={center - 30} width={bw.changes} height={60} rx="8" class="box" />
+		<text x={col.changes + bw.changes / 2} y={center - 4} class="title">changes</text>
+		<text x={col.changes + bw.changes / 2} y={center + 19} class="note">يقرّر</text>
+
+		<rect x={col.check} y={center - 92} width={bw.check} height={56} rx="8" class="box" />
+		<text x={col.check + bw.check / 2} y={center - 68} class="title">preflight</text>
+		<text x={col.check + bw.check / 2} y={center - 46} class="note">الاختبارات والروابط</text>
+		<rect x={col.check} y={center + 36} width={bw.check} height={56} rx="8" class="box" />
+		<text x={col.check + bw.check / 2} y={center + 60} class="title">source</text>
+		<text x={col.check + bw.check / 2} y={center + 82} class="note">فحصُ المصدر</text>
+		<line x1={col.changes} y1={center - 10} x2={col.check + bw.check + 2} y2={center - 64} class="edge" marker-end="url(#llvm-jobs-arrow)" />
+		<line x1={col.changes} y1={center + 10} x2={col.check + bw.check + 2} y2={center + 64} class="edge" marker-end="url(#llvm-jobs-arrow)" />
+
+		<line x1={col.check} y1={center - 64} x2={inBar} y2={center - 64} class="edge" />
+		<line x1={col.check} y1={center + 64} x2={inBar} y2={center + 64} class="edge" />
+		<line x1={inBar} y1={firstMid} x2={inBar} y2={lastMid} class="edge bar" />
+
+		{hosts.map((host, i) => (
+			<g>
+				<line x1={inBar} y1={mid(i)} x2={col.build + bw.build + 2} y2={mid(i)} class="edge thin" marker-end="url(#llvm-jobs-arrow)" />
+				<rect x={col.build} y={hostY(i)} width={bw.build} height={bh} rx="6" class="box" />
+				<text x={col.build + bw.build / 2} y={hostY(i) + 23} class="host">{host}</text>
+				<line x1={col.build} y1={mid(i)} x2={outBar} y2={mid(i)} class="edge thin" />
+			</g>
+		))}
+		<line x1={outBar} y1={firstMid} x2={outBar} y2={lastMid} class="edge bar" />
+
+		<rect x={col.verdict} y={verdictY} width={bw.verdict} height={60} rx="8" class="box strong" />
+		<text x={col.verdict + bw.verdict / 2} y={verdictY + 26} class="title">verdict</text>
+		<text x={col.verdict + bw.verdict / 2} y={verdictY + 49} class="note">الفحصُ الإلزاميّ</text>
+		<line x1={outBar} y1={verdictY + 30} x2={col.verdict + bw.verdict + 2} y2={verdictY + 30} class="edge" marker-end="url(#llvm-jobs-arrow)" />
+
+		<rect x={col.verdict} y={publishY} width={bw.verdict} height={60} rx="8" class="box dashed" />
+		<text x={col.verdict + bw.verdict / 2} y={publishY + 26} class="title">publish</text>
+		<text x={col.verdict + bw.verdict / 2} y={publishY + 49} class="note">تشغيلٌ يدويٌّ من main</text>
+		<path d={`M ${outBar} ${lastMid} L ${outBar} ${publishY + 30} L ${col.verdict + bw.verdict + 2} ${publishY + 30}`} class="edge dashed" fill="none" marker-end="url(#llvm-jobs-arrow)" />
+
+		<path d={`M ${col.changes + bw.changes / 2} ${center - 30} C ${col.changes + bw.changes / 2} 6, ${col.verdict + bw.verdict / 2} 6, ${col.verdict + bw.verdict / 2} ${verdictY - 2}`} class="edge dashed" fill="none" marker-end="url(#llvm-jobs-arrow)" />
+		<text x={W / 2} y={34} class="note">لم تتغيّر الوصفة: يحكم في ثوانٍ</text>
+	</svg>
+</figure>
+
+<style>
+	.diagram { margin: 1.5rem 0; }
+	svg { width: 100%; height: auto; display: block; }
+	.box { fill: var(--sl-color-accent-low); stroke: var(--sl-color-accent); stroke-width: 1.5; }
+	.box.strong { stroke-width: 2.5; }
+	.box.dashed { stroke-dasharray: 6 4; }
+	.title { fill: var(--sl-color-white); font-family: var(--sl-font-mono); font-size: 20px; font-weight: 600; text-anchor: middle; }
+	.host { fill: var(--sl-color-white); font-family: var(--sl-font-mono); font-size: 17px; text-anchor: middle; }
+	.note { fill: var(--sl-color-gray-2); font-family: var(--sl-font); font-size: 16px; text-anchor: middle; direction: rtl; }
+	.edge { stroke: var(--sl-color-accent); stroke-width: 1.5; }
+	.edge.thin { stroke-width: 1.2; }
+	.edge.bar { stroke-width: 2.5; }
+	.edge.dashed { stroke-dasharray: 6 4; }
+	.head { fill: var(--sl-color-accent); }
+</style>

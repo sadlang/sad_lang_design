@@ -1,0 +1,59 @@
+---
+// مسارُ حزمة LLVM من الوصفة إلى المساهم، في دليل المترجم (compiler/guide/llvm/).
+// مكتوبٌ باليد بلا مكتبة، وألوانُه من متغيّرات السمة فيصلح للوضعين الفاتح والداكن.
+const steps = [
+	['١. الوصفة', 'tools/llvm_build/llvm_build.toml وسكربتاتها في مستودع المترجم'],
+	['٢. طلب دمجٍ بالوسم llvm-build', 'يُبنى على المنصّات الستّ، ويحكم «llvm (verdict)»'],
+	['٣. الدمج في main', 'لا تُدمج وصفةٌ لم تُبنَ على المنصّات الستّ'],
+	['٤. النشر باليد من main', 'إصدارٌ ثابت: ستُّ حزمٍ وSHA256SUMS وشهادةُ منشأٍ لكلّ حزمة'],
+	['٥. طلبُ البصمات', 'تُكتب بصماتُ الحزم في [package] من الوصفة، ولا يُعاد البناء'],
+];
+const W = 640, BOX = 600, X = (W - BOX) / 2, H = 62, GAP = 26;
+const forkY = steps.length * (H + GAP);
+const total = forkY + H + 10;
+---
+<figure class="diagram">
+	<svg viewBox={`0 0 ${W} ${total}`} role="img" aria-labelledby="llvm-path-title">
+		<title id="llvm-path-title">مسارُ حزمة LLVM: الوصفة، ثمّ طلبُ دمجٍ يبنيها، ثمّ الدمج، ثمّ النشر، ثمّ طلبُ البصمات، ثمّ تنزيلُها عند المساهم وفي بوّابة الدمج</title>
+		<defs>
+			<marker id="llvm-path-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+				<path d="M0,0 L10,5 L0,10 z" class="head" />
+			</marker>
+		</defs>
+		{steps.map(([title, note], i) => {
+			const y = i * (H + GAP);
+			return (
+				<g>
+					<rect x={X} y={y} width={BOX} height={H} rx="8" class="box" />
+					<text x={W / 2} y={y + 24} class="title">{title}</text>
+					<text x={W / 2} y={y + 45} class="note">{note}</text>
+					{i < steps.length - 1 && (
+						<line x1={W / 2} y1={y + H} x2={W / 2} y2={y + H + GAP - 2} class="edge" marker-end="url(#llvm-path-arrow)" />
+					)}
+				</g>
+			);
+		})}
+		<line x1={W / 2} y1={forkY - GAP} x2={W / 2 + 145} y2={forkY - 2} class="edge" marker-end="url(#llvm-path-arrow)" />
+		<line x1={W / 2} y1={forkY - GAP} x2={W / 2 - 145} y2={forkY - 2} class="edge" marker-end="url(#llvm-path-arrow)" />
+		<g>
+			<rect x={W / 2 + 10} y={forkY} width={270} height={H} rx="8" class="box" />
+			<text x={W / 2 + 145} y={forkY + 24} class="title">جهازُ المساهم</text>
+			<text x={W / 2 + 145} y={forkY + 45} class="note">fetch_llvm.py ينزّل ويتحقّق ويفكّ</text>
+		</g>
+		<g>
+			<rect x={W / 2 - 280} y={forkY} width={270} height={H} rx="8" class="box" />
+			<text x={W / 2 - 145} y={forkY + 24} class="title">بوّابةُ الدمج</text>
+			<text x={W / 2 - 145} y={forkY + 45} class="note">تفحص الحزمَ الستّ في كلّ طلب</text>
+		</g>
+	</svg>
+</figure>
+
+<style>
+	.diagram { margin: 1.5rem 0; }
+	svg { width: 100%; height: auto; display: block; }
+	.box { fill: var(--sl-color-accent-low); stroke: var(--sl-color-accent); stroke-width: 1.5; }
+	.title { fill: var(--sl-color-white); font-family: var(--sl-font); font-size: 18px; font-weight: 600; text-anchor: middle; direction: rtl; }
+	.note { fill: var(--sl-color-gray-2); font-family: var(--sl-font); font-size: 16px; text-anchor: middle; direction: rtl; }
+	.edge { stroke: var(--sl-color-accent); stroke-width: 1.5; }
+	.head { fill: var(--sl-color-accent); }
+</style>
