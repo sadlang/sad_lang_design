@@ -752,6 +752,13 @@ banned = []
 note = "من يلزم أن يراجع تغييرا في مسار، في ملف CODEOWNERS"
 status = "proposed"
 
+[term.repo_admin]
+ar = "المشرف"
+en = "repository admin"
+banned = []
+note = "صلاحية المشرف في مستودع GitHub: يتجاوز بها موافقة طلب الدمج، لا الفحوص الإلزامية"
+status = "proposed"
+
 [term.required_check]
 ar = "فحص إلزامي"
 en = "required status check"
