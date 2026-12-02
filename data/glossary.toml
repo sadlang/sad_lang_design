@@ -215,6 +215,41 @@ banned = []
 note = "صنف مستقل عن الفشل لا يعالج بـ«والا» (ف‑١)"
 status = "approved"
 
+[term.stack_unwinding]
+ar = "فك المكدس"
+en = "stack unwinding"
+banned = []
+note = "خروج الخلل من الدوال إلى حد الخلل مع تحرير المحليات (ف‑١ (ب)). وغير فك السكر وقت الترجمة"
+status = "proposed"
+
+[term.fault_boundary]
+ar = "حد الخلل"
+en = "fault boundary"
+banned = []
+note = "الموضع الذي يقف عنده فك المكدس وترجع عنده الحالة: معالج الحدث، والاختبار (ف‑١ (ب))"
+status = "proposed"
+
+[term.state_rollback]
+ar = "إرجاع الحالة"
+en = "state rollback"
+banned = []
+note = "محو ما كتبه المعالج في «@حالة» منذ حد الخلل، وما كتب في كتلة «مشترك.عدّل» التي وقع فيها الخلل (ف‑١ (ب))"
+status = "proposed"
+
+[term.double_fault]
+ar = "خلل مزدوج"
+en = "double fault"
+banned = []
+note = "خلل في شفرة تحرير يشغلها فك المكدس من خلل سابق، فيوقف التطبيق (ف‑١ (ب))"
+status = "proposed"
+
+[term.fault_fallback]
+ar = "واجهة الخلل"
+en = "error fallback UI"
+banned = []
+note = "ما يحل محل المكون حين يتعذر إرجاع حالته بعد خلل، أو يتكرر فيه الخلل (ف‑١ (ب))"
+status = "proposed"
+
 # ─────────────────────────────── الذاكرة والملكية
 
 [term.ownership]
