@@ -5,14 +5,19 @@ import { SECTIONS } from './src/lib/systems.mjs';
 import { BASE, SITE } from './src/lib/site.mjs';
 
 // كلُّ قسمٍ مدخلٌ ثمّ مجموعاتُه، أو يُولَّد كلُّه من مجلّده. والأقسامُ في src/lib/systems.mjs.
-/** @typedef {{ label: string, dir: string, groups?: Group[] }} Group */
+// وللمجموعة ذات المجموعات صفحاتٌ في جذرها بعد المدخل (pages)، بترتيبها هنا.
+/** @typedef {{ label: string, dir: string, groups?: Group[], pages?: { slug: string, label: string }[] }} Group */
 /** @param {string} base @param {Group} g @returns {any} */
 const group = (base, g) => {
 	const dir = `${base}/${g.dir}`;
 	return {
 		label: g.label,
 		items: g.groups
-			? [{ label: 'مدخل', link: `/${dir}/` }, ...g.groups.map((x) => group(dir, x))]
+			? [
+					{ label: 'مدخل', link: `/${dir}/` },
+					...(g.pages ?? []).map((p) => ({ label: p.label, link: `/${dir}/${p.slug}/` })),
+					...g.groups.map((x) => group(dir, x)),
+				]
 			: [{ autogenerate: { directory: dir } }],
 	};
 };

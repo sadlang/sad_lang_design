@@ -195,6 +195,40 @@ en = "crash handler"
 banned = ["مدير الانهيار"]
 status = "approved"
 
+[term.crash_report]
+ar = "تقرير الانهيار"
+en = "crash report"
+banned = []
+note = "ملف يكتبه معالج الانهيار: الإصدار، ورسالة الذعر وموضعها، وسلسلة النداءات"
+status = "proposed"
+
+[term.backtrace]
+ar = "سلسلة النداءات"
+en = "backtrace"
+banned = []
+status = "proposed"
+
+[term.stderr]
+ar = "مجرى الخطأ"
+en = "standard error (stderr)"
+banned = []
+note = "ومقابله «مجرى الخرج العادي» (stdout)"
+status = "proposed"
+
+[term.exit_code]
+ar = "رمز الخروج"
+en = "exit code"
+banned = []
+note = "غير «رمز الخطأ»: هذا ما يخرج به البرنامج، وذاك رقم الخطأ في الفهرس"
+status = "proposed"
+
+[term.golden_case]
+ar = "حالة ذهبية"
+en = "golden test case"
+banned = []
+note = "اختبار يقارن خرج البرنامج بخرج متوقع يكتبه إنسان"
+status = "proposed"
+
 [term.assertion]
 ar = "توكيد"
 en = "assertion"

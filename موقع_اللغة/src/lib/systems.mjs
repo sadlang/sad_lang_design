@@ -6,6 +6,7 @@
 //   statusful: صفحاتُه تملك قراراتٍ فتحمل <قسم حالة="…"> وشاراتِ الحالة.
 //              true للقسم كلّه، أو مسارٌ فرعيٌّ فيه وحده (في المترجم: reference).
 //   groups:    إن وُجدت قُسّم القسمُ مجموعاتٍ، كلٌّ منها مجلّدٌ فرعيّ. وللمجموعة groups أيضًا.
+//   pages:     للمجموعة ذات المجموعات: صفحاتٌ في جذر مجلّدها تظهر بعد المدخل، { slug, label }.
 //              وإن غابت وُلِّد القسمُ (أو المجموعة) كلُّه من مجلّده.
 export const SECTIONS = [
 	{ dir: 'learn', label: 'تعلّم ص', reader: 'للمتعلّم', statusful: false },
@@ -27,6 +28,12 @@ export const SECTIONS = [
 			{
 				dir: 'errors',
 				label: 'رسائل الأخطاء',
+				// صفحاتُ الشرح في جذر المجلّد، لأنّ مجلّداتِ العائلات لصفحات الأخطاء وحدها (قرارات الموقع، القرار ٢٧).
+				pages: [
+					{ slug: 'read-message', label: 'كيف تقرأ رسالة الخطأ' },
+					{ slug: 'codes', label: 'الرموز والعائلات' },
+					{ slug: 'crash', label: 'حين ينهار المترجم' },
+				],
 				groups: [
 					{ dir: 'files', label: 'ملفات' },
 					{ dir: 'compiler', label: 'مترجم' },
@@ -52,7 +59,14 @@ export const SECTIONS = [
 		statusful: 'reference',
 		groups: [
 			// ولكلّ نظامٍ في الدليل تبويبٌ يُقرأ بالترتيب، أوّلُها LLVM (حوكمة/قرارات_الموقع.md، القرار ٢٥).
-			{ dir: 'guide', label: 'الدليل', groups: [{ dir: 'llvm', label: 'LLVM في المترجم' }] },
+			{
+				dir: 'guide',
+				label: 'الدليل',
+				groups: [
+					{ dir: 'llvm', label: 'LLVM في المترجم' },
+					{ dir: 'diagnostics', label: 'نظام الأخطاء' },
+				],
+			},
 			{
 				dir: 'reference',
 				label: 'المرجع',
