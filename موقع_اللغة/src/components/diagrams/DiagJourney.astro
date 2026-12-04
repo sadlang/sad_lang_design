@@ -1,0 +1,73 @@
+---
+// رحلةُ الخطأ في مترجم ص، من اليمين إلى اليسار، في دليل المترجم (compiler/guide/diagnostics/journey/).
+// مكتوبٌ باليد بلا مكتبة، وألوانُه من متغيّرات السمة فيصلح للوضعين الفاتح والداكن (قرارات الموقع، القرار ٢٦).
+// الصفُّ الأعلى وقتَ البناء، والأسفلُ وقتَ التشغيل. والمرحلةُ تستدعي الدوالَّ التي ولّدها البناء.
+const W = 760, H = 330;
+const bw = 160, bh = 64;
+// الأعمدةُ من اليمين.
+const xs = [580, 395, 210, 25];
+const top = 62, bottom = 222;
+const build = [
+	{ title: 'data/errors/', note: 'الفهرس', mono: true },
+	{ title: 'catalog_gen.rs', note: 'يفحص ويولّد', mono: true },
+	{ title: 'catalog.rs', note: 'ErrorId والدوالّ', mono: true },
+];
+const run = [
+	{ title: 'المرحلة', note: 'تبني Diagnostic', mono: false },
+	{ title: 'Diagnostics', note: 'يجمع التشخيص', mono: true },
+	{ title: 'render', note: 'يبني النصّ', mono: true },
+	{ title: 'stderr', note: 'ورمزُ الخروج', mono: true },
+];
+const cx = (i: number) => xs[i] + bw / 2;
+const turnY = (top + bh + bottom) / 2;
+// السهمُ ينزل إلى طرف المرحلة الأيسر، فلا يقطع عنوانَ الصفّ فوقها.
+const dropX = xs[0] + 30;
+---
+<figure class="diagram">
+	<svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="diag-journey-title">
+		<title id="diag-journey-title">رحلةُ الخطأ في المترجم. وقتَ البناء: الفهرسُ في data/errors/ يفحصه المولّدُ catalog_gen.rs ويولّد منه catalog.rs، وفيه ErrorId ودالّةٌ لكلّ خطأ. ووقتَ التشغيل: المرحلةُ تستدعي تلك الدالّة فتبني Diagnostic، ومحرّكُ التشخيص Diagnostics يجمعه، ثمّ render يبني النصّ، ثمّ يُكتب إلى مجرى الخطأ ويُختار رمزُ الخروج</title>
+		<defs>
+			<marker id="diag-journey-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+				<path d="M0,0 L10,5 L0,10 z" class="head" />
+			</marker>
+		</defs>
+
+		<text x={xs[0] + bw} y={top - 22} class="row">وقتَ البناء</text>
+		<text x={xs[0] + bw} y={bottom - 22} class="row">وقتَ التشغيل</text>
+
+		{build.map((b, i) => (
+			<g>
+				<rect x={xs[i]} y={top} width={bw} height={bh} rx="8" class={i === 0 ? 'box strong' : 'box'} />
+				<text x={cx(i)} y={top + 27} class={b.mono ? 'title' : 'title ar'}>{b.title}</text>
+				<text x={cx(i)} y={top + 50} class="note">{b.note}</text>
+				{i > 0 && <line x1={xs[i - 1]} y1={top + bh / 2} x2={xs[i] + bw + 2} y2={top + bh / 2} class="edge" marker-end="url(#diag-journey-arrow)" />}
+			</g>
+		))}
+
+		<path d={`M ${cx(2)} ${top + bh} L ${cx(2)} ${turnY} L ${dropX} ${turnY} L ${dropX} ${bottom - 2}`} class="edge dashed" fill="none" marker-end="url(#diag-journey-arrow)" />
+		<text x={(dropX + cx(2)) / 2} y={turnY - 8} class="note">دالّةٌ لكلّ خطأ</text>
+
+		{run.map((b, i) => (
+			<g>
+				<rect x={xs[i]} y={bottom} width={bw} height={bh} rx="8" class={i === 3 ? 'box strong' : 'box'} />
+				<text x={cx(i)} y={bottom + 27} class={b.mono ? 'title' : 'title ar'}>{b.title}</text>
+				<text x={cx(i)} y={bottom + 50} class="note">{b.note}</text>
+				{i > 0 && <line x1={xs[i - 1]} y1={bottom + bh / 2} x2={xs[i] + bw + 2} y2={bottom + bh / 2} class="edge" marker-end="url(#diag-journey-arrow)" />}
+			</g>
+		))}
+	</svg>
+</figure>
+
+<style>
+	.diagram { margin: 1.5rem 0; }
+	svg { width: 100%; height: auto; display: block; }
+	.box { fill: var(--sl-color-accent-low); stroke: var(--sl-color-accent); stroke-width: 1.5; }
+	.box.strong { stroke-width: 2.5; }
+	.title { fill: var(--sl-color-white); font-family: var(--sl-font-mono); font-size: 18px; font-weight: 600; text-anchor: middle; direction: ltr; }
+	.title.ar { font-family: var(--sl-font); direction: rtl; }
+	.note { fill: var(--sl-color-gray-2); font-family: var(--sl-font); font-size: 15px; text-anchor: middle; direction: rtl; }
+	.row { fill: var(--sl-color-gray-3); font-family: var(--sl-font); font-size: 15px; font-weight: 600; text-anchor: start; direction: rtl; }
+	.edge { stroke: var(--sl-color-accent); stroke-width: 1.5; }
+	.edge.dashed { stroke-dasharray: 6 4; }
+	.head { fill: var(--sl-color-accent); }
+</style>
