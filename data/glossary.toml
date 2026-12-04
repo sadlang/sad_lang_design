@@ -994,6 +994,34 @@ banned = []
 note = "«توحيد» المعرّفات عند المقارنة (ك‑١) يتم بالتطبيع"
 status = "approved"
 
+[term.lexical_structure]
+ar = "البنية المعجمية"
+en = "lexical structure"
+banned = []
+note = "كيف يُقطَّع نص الملف مفردات قبل النحو (ق‑١١)"
+status = "proposed"
+
+[term.diacritics]
+ar = "التشكيل"
+en = "Arabic diacritics (harakat)"
+banned = []
+note = "الحركات والتنوين والشدة والسكون والألف الخنجرية؛ تُحذف عند مقارنة المعرّفات (ق‑١١ أ)"
+status = "proposed"
+
+[term.tatweel]
+ar = "التطويل"
+en = "tatweel (kashida)"
+banned = ["الكشيدة"]
+note = "U+0640؛ يُحذف عند مقارنة المعرّفات (ق‑١١ أ)"
+status = "proposed"
+
+[term.presentation_forms]
+ar = "أشكال العرض"
+en = "Arabic presentation forms"
+banned = []
+note = "محارف U+FB50–U+FDFF وU+FE70–U+FEFF، تأتي غالبًا من النسخ من PDF؛ مرفوضة في المعرّف (ق‑١١ أ)"
+status = "proposed"
+
 [term.bidi_control]
 ar = "محارف التحكم بالاتجاه"
 en = "bidirectional control characters"
