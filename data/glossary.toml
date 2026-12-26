@@ -1035,6 +1035,20 @@ banned = []
 note = "وحدةُ النصّ في Unicode بنقطة ترميزها؛ و«حرف» للحرف الهجائيّ وحده، فالفتحةُ محرفٌ لا حرف"
 status = "proposed"
 
+[term.word_character]
+ar = "محرف اسم"
+en = "word character"
+banned = ["محرف كلمة"]
+note = "محرفٌ يُقرأ مع المعرّف، قُبل فيه أو رُفض: الحروفُ والعلاماتُ والأرقامُ في Unicode، و«_». فـ«α» محرفُ اسمٍ لا يُقبل في المعرّف، و«+» ليس محرفَ اسم"
+status = "proposed"
+
+[term.grapheme_cluster]
+ar = "عنقود مرئي"
+en = "extended grapheme cluster"
+banned = []
+note = "ما يراه القارئُ حرفًا أو رمزًا واحدًا، كالحرف مع تشكيله، وهو وحدةُ `نص`. ولا يُقال «عنقود» وحدها لما هو أصغرُ منه"
+status = "proposed"
+
 [term.decomposition]
 ar = "التفكيك"
 en = "decomposition"
@@ -1131,6 +1145,34 @@ ar = "أشكال العرض"
 en = "Arabic presentation forms"
 banned = []
 note = "محارف U+FB50–U+FDFF وU+FE70–U+FEFF، تأتي غالبًا من النسخ من PDF؛ مرفوضة في المعرّف (ق‑١١ أ)"
+status = "proposed"
+
+[term.comparison_key]
+ar = "صورة المقارنة"
+en = "comparison key"
+banned = []
+note = "ما يُقارَن به معرّفان: التطبيع NFC، ثم حذف التشكيل والتطويل، ثم توحيد الهمزة، ثم توحيد الأرقام (ق‑١١)"
+status = "proposed"
+
+[term.arabic_indic_digits]
+ar = "الأرقام الهندية"
+en = "Arabic-Indic digits"
+banned = []
+note = "٠–٩، من U+0660 إلى U+0669 (ق‑١١ ب)"
+status = "proposed"
+
+[term.latin_digits]
+ar = "الأرقام اللاتينية"
+en = "Latin digits"
+banned = []
+note = "0–9، من U+0030 إلى U+0039 (ق‑١١ ب)"
+status = "proposed"
+
+[term.persian_digits]
+ar = "الأرقام الفارسية"
+en = "extended Arabic-Indic digits"
+banned = []
+note = "۰–۹، من U+06F0 إلى U+06F9؛ خطأ في شفرة ص (ق‑١١ ب)"
 status = "proposed"
 
 [term.bidi_control]

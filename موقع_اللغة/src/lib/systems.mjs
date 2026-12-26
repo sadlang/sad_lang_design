@@ -35,6 +35,7 @@ export const SECTIONS = [
 					{ slug: 'crash', label: 'حين ينهار المترجم' },
 				],
 				groups: [
+					{ dir: 'identifiers', label: 'معرفات' },
 					{ dir: 'files', label: 'ملفات' },
 					{ dir: 'compiler', label: 'مترجم' },
 				],
